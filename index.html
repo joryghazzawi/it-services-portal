@@ -1,0 +1,135 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IT Services Portal</title>
+<style>
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #edf5f2;
+    color: #243c35;
+}
+header {
+    background: #145c48;
+    color: white;
+    padding: 24px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+header h2 { margin: 0; }
+header span { font-size: 14px; }
+.hero {
+    background: linear-gradient(120deg, #145c48, #31967b);
+    color: white;
+    text-align: center;
+    padding: 65px 20px;
+}
+.hero h1 { font-size: 38px; margin: 0 0 15px; }
+.hero p { line-height: 1.7; }
+main {
+    max-width: 1100px;
+    margin: auto;
+    padding: 35px 20px;
+}
+.services {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    border-top: 4px solid #27846b;
+    box-shadow: 0 4px 15px #00000009;
+}
+.card h3 { color: #145c48; }
+.card p { color: #65756f; line-height: 1.6; }
+.icon { font-size: 32px; }
+.notice {
+    margin-top: 30px;
+    padding: 20px;
+    background: #d9ece5;
+    border-radius: 10px;
+}
+footer {
+    text-align: center;
+    padding: 24px;
+    background: #145c48;
+    color: white;
+    font-size: 14px;
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h2>IT Services Portal</h2>
+    <span>Digital Services | Demo</span>
+</header>
+
+<section class="hero">
+    <h1>Welcome to IT Services</h1>
+    <p>A centralized portal for digital services,
+    resources and information technology solutions.</p>
+</section>
+
+<main>
+    <h2>Our Services</h2>
+
+    <div class="services">
+        <div class="card">
+            <div class="icon">📁</div>
+            <h3>Document Management</h3>
+            <p>Organize and manage electronic documents efficiently.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">📊</div>
+            <h3>Data Analytics</h3>
+            <p>Explore reports and performance indicators.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">💻</div>
+            <h3>Software Services</h3>
+            <p>Discover digital applications and software solutions.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🔒</div>
+            <h3>Information Security</h3>
+            <p>Promote secure access and data protection practices.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">⚙️</div>
+            <h3>Process Automation</h3>
+            <p>Improve productivity through automated workflows.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">📋</div>
+            <h3>Project Management</h3>
+            <p>Plan and organize software development activities.</p>
+        </div>
+    </div>
+
+    <div class="notice">
+        <strong>About This Portal</strong>
+        <p>This demonstration website showcases IT service categories
+        and static web deployment using GitHub Pages.</p>
+    </div>
+</main>
+
+<footer>
+    IT Services Portal | 2026
+</footer>
+
+</body>
+</html>
