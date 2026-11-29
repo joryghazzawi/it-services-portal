@@ -4,132 +4,528 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>IT Services Portal</title>
+<title>DocuFlow | Digital Workspace</title>
 <style>
-* { box-sizing: border-box; }
-body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background: #edf5f2;
-    color: #243c35;
+*{box-sizing:border-box}
+:root{
+ --bg:#f4f7f8;
+ --panel:#fff;
+ --text:#182b35;
+ --muted:#84939d;
+ --border:#e6ecef;
+ --accent:#13866e;
 }
-header {
-    background: #145c48;
-    color: white;
-    padding: 24px 7%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+body.dark{
+ --bg:#101b23;
+ --panel:#1b2933;
+ --text:#eef5f5;
+ --muted:#a2b4bd;
+ --border:#30414c;
 }
-header h2 { margin: 0; }
-header span { font-size: 14px; }
-.hero {
-    background: linear-gradient(120deg, #145c48, #31967b);
-    color: white;
-    text-align: center;
-    padding: 65px 20px;
+body{
+ margin:0;
+ font-family:'Segoe UI',Arial,sans-serif;
+ background:var(--bg);
+ color:var(--text);
 }
-.hero h1 { font-size: 38px; margin: 0 0 15px; }
-.hero p { line-height: 1.7; }
-main {
-    max-width: 1100px;
-    margin: auto;
-    padding: 35px 20px;
+button,input,select{font:inherit}
+button{cursor:pointer}
+aside{
+ position:fixed;
+ inset:0 auto 0 0;
+ width:245px;
+ background:#102b35;
+ color:white;
+ padding:32px 20px;
+ display:flex;
+ flex-direction:column;
 }
-.services {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 20px;
+.brand{
+ font-size:27px;
+ font-weight:750;
+ letter-spacing:-1px;
+ margin-bottom:10px;
 }
-.card {
-    background: white;
-    padding: 25px;
-    border-radius: 12px;
-    border-top: 4px solid #27846b;
-    box-shadow: 0 4px 15px #00000009;
+.brand span{color:#60dbb7}
+.subtitle{
+ font-size:11px;
+ letter-spacing:2px;
+ color:#8ba8ae;
 }
-.card h3 { color: #145c48; }
-.card p { color: #65756f; line-height: 1.6; }
-.icon { font-size: 32px; }
-.notice {
-    margin-top: 30px;
-    padding: 20px;
-    background: #d9ece5;
-    border-radius: 10px;
+nav{margin-top:55px}
+.nav-label{
+ color:#76949e;
+ font-size:10px;
+ letter-spacing:2px;
+ margin:20px 12px;
 }
-footer {
-    text-align: center;
-    padding: 24px;
-    background: #145c48;
-    color: white;
-    font-size: 14px;
+nav button{
+ width:100%;
+ text-align:left;
+ border:0;
+ color:#b8cbd0;
+ background:transparent;
+ padding:15px;
+ margin-bottom:5px;
+ border-radius:9px;
+}
+nav button:hover,nav button.active{
+ background:#214b50;
+ color:#80e5c5;
+}
+.sidebar-bottom{
+ margin-top:auto;
+ padding:18px;
+ background:#1c3b44;
+ border-radius:12px;
+ font-size:12px;
+ color:#b7ced2;
+ line-height:1.8;
+}
+main{margin-left:245px;padding:28px 4%}
+header{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ margin-bottom:30px;
+}
+.breadcrumb{font-size:13px;color:var(--muted)}
+.header-actions{display:flex;gap:12px;align-items:center}
+.icon-button{
+ border:1px solid var(--border);
+ background:var(--panel);
+ color:var(--text);
+ padding:10px 15px;
+ border-radius:10px;
+}
+.avatar{
+ width:40px;height:40px;
+ display:grid;place-items:center;
+ background:#d5eee5;color:#146b57;
+ border-radius:50%;font-weight:bold;
+}
+.hero{
+ background:linear-gradient(120deg,#102f3b,#146652);
+ color:white;
+ border-radius:20px;
+ padding:40px;
+ position:relative;
+ overflow:hidden;
+ box-shadow:0 15px 35px #123e3520;
+}
+.hero:after{
+ content:'';
+ position:absolute;
+ width:340px;height:340px;
+ border:45px solid #ffffff09;
+ border-radius:50%;
+ right:-70px;top:-100px;
+ pointer-events:none;
+}
+.eyebrow{
+ color:#8fe8ca;
+ font-size:11px;
+ letter-spacing:3px;
+}
+.hero h1{
+ font-size:clamp(25px,3vw,40px);
+ letter-spacing:-1.5px;
+ margin:16px 0;
+}
+.hero p{color:#c3ddd7;line-height:1.8}
+.primary{
+ border:0;
+ background:#13866e;
+ color:white;
+ border-radius:9px;
+ padding:13px 20px;
+ font-weight:600;
+}
+.primary:hover{filter:brightness(1.08)}
+.hero .primary{
+ background:#fff;color:#145e4d;
+ margin-top:10px;
+}
+.section-title{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ margin-top:30px;
+}
+.section-title h2{font-size:20px}
+.section-title span{
+ font-size:12px;color:var(--muted)
+}
+.stats{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:18px;
+}
+.stat{
+ background:var(--panel);
+ border:1px solid var(--border);
+ border-radius:15px;
+ padding:23px;
+ box-shadow:0 5px 20px #102b3505;
+ transition:transform .2s;
+}
+.stat:hover{transform:translateY(-4px)}
+.stat-icon{
+ width:38px;height:38px;
+ display:grid;place-items:center;
+ background:#e2f3ed;
+ color:#13866e;
+ border-radius:10px;
+ font-weight:bold;
+}
+.stat p{font-size:13px;color:var(--muted)}
+.stat strong{font-size:32px;letter-spacing:-1px}
+.stat small{
+ display:block;
+ margin-top:10px;
+ color:#13866e;
+ font-size:11px;
+}
+.workspace{
+ background:var(--panel);
+ border:1px solid var(--border);
+ border-radius:16px;
+ margin-top:25px;
+ padding:25px;
+}
+.toolbar{
+ display:flex;
+ gap:12px;
+ margin:20px 0;
+ flex-wrap:wrap;
+}
+input,select{
+ padding:12px;
+ background:var(--bg);
+ color:var(--text);
+ border:1px solid var(--border);
+ border-radius:8px;
+ outline:none;
+}
+input:focus,select:focus{border-color:#13866e}
+#search{flex:1;min-width:150px}
+.table-wrap{overflow:auto}
+table{
+ width:100%;
+ border-collapse:collapse;
+ text-align:left;
+ white-space:nowrap;
+}
+th{
+ font-size:11px;
+ letter-spacing:1px;
+ color:var(--muted);
+ background:var(--bg);
+ padding:15px;
+}
+td{
+ padding:17px 15px;
+ border-bottom:1px solid var(--border);
+ font-size:13px;
+}
+tbody tr:hover{background:var(--bg)}
+.file{
+ display:flex;
+ align-items:center;
+ gap:12px;
+ font-weight:600;
+}
+.file-icon{
+ padding:12px 9px;
+ border-radius:8px;
+ font-size:10px;
+ font-weight:700;
+ background:#e1f0ec;
+ color:#13866e;
+}
+.file-icon.pdf{background:#fce9e9;color:#bc5151}
+.file-icon.docx{background:#e7efff;color:#4875bb}
+.tag{
+ padding:6px 10px;
+ background:#dff3eb;
+ color:#18765e;
+ border-radius:20px;
+ font-size:11px;
+}
+.delete{
+ background:transparent;
+ border:0;
+ color:#c96b6b;
+ font-size:12px;
+}
+footer{
+ text-align:center;
+ padding:30px;
+ color:var(--muted);
+ font-size:12px;
+}
+@media(max-width:1000px){
+ .stats{grid-template-columns:repeat(2,1fr)}
+ aside{width:190px}
+ main{margin-left:190px}
+}
+@media(max-width:650px){
+ aside{position:relative;width:100%;padding:20px}
+ nav{display:none}
+ .sidebar-bottom{display:none}
+ main{margin:0;padding:18px}
+ .hero{padding:25px}
+ .stats{gap:10px}
+ .stat{padding:15px}
+ .workspace{padding:15px}
 }
 </style>
 </head>
 <body>
 
-<header>
-    <h2>IT Services Portal</h2>
-    <span>Digital Services | Demo</span>
-</header>
+<aside>
+ <div class="brand">Docu<span>Flow.</span></div>
+ <div class="subtitle">DIGITAL WORKSPACE</div>
 
-<section class="hero">
-    <h1>Welcome to IT Services</h1>
-    <p>A centralized portal for digital services,
-    resources and information technology solutions.</p>
-</section>
+ <nav>
+  <div class="nav-label">WORKSPACE</div>
+  <button class="active" onclick="showAll()">01 &nbsp; Overview</button>
+  <button onclick="showAll(true)">02 &nbsp; All Documents</button>
+  <button onclick="document.getElementById('upload').click()">03 &nbsp; Upload Document</button>
+  <button onclick="filterCategory('Finance')">04 &nbsp; Finance</button>
+  <button onclick="filterCategory('Administration')">05 &nbsp; Administration</button>
+  <button onclick="filterCategory('Projects')">06 &nbsp; Projects</button>
+ </nav>
+
+ <div class="sidebar-bottom">
+  <strong>DocuFlow Workspace</strong><br>
+  Document management prototype<br>
+  Version 1.0
+ </div>
+</aside>
 
 <main>
-    <h2>Our Services</h2>
+ <header>
+  <div class="breadcrumb">Workspace / Overview</div>
+  <div class="header-actions">
+   <button class="icon-button" onclick="toggleTheme()" id="theme">Dark mode</button>
+   <div class="avatar">DF</div>
+  </div>
+ </header>
 
-    <div class="services">
-        <div class="card">
-            <div class="icon">📁</div>
-            <h3>Document Management</h3>
-            <p>Organize and manage electronic documents efficiently.</p>
-        </div>
+ <section class="hero">
+  <div class="eyebrow">INTELLIGENT DOCUMENT MANAGEMENT</div>
+  <h1>Everything in its right place.</h1>
+  <p>A modern digital workspace to organize,<br>
+  discover and manage your documents.</p>
+  <button class="primary" onclick="document.getElementById('upload').click()">+ Upload document</button>
+ </section>
 
-        <div class="card">
-            <div class="icon">📊</div>
-            <h3>Data Analytics</h3>
-            <p>Explore reports and performance indicators.</p>
-        </div>
+ <div class="section-title">
+  <h2>Workspace overview</h2>
+  <span id="today"></span>
+ </div>
 
-        <div class="card">
-            <div class="icon">💻</div>
-            <h3>Software Services</h3>
-            <p>Discover digital applications and software solutions.</p>
-        </div>
+ <section class="stats">
+  <div class="stat">
+   <div class="stat-icon">01</div>
+   <p>Total documents</p>
+   <strong id="total">0</strong>
+   <small>Workspace files</small>
+  </div>
+  <div class="stat">
+   <div class="stat-icon">02</div>
+   <p>Categories</p>
+   <strong id="categories">0</strong>
+   <small>Organized collections</small>
+  </div>
+  <div class="stat">
+   <div class="stat-icon">03</div>
+   <p>New uploads</p>
+   <strong id="recent">0</strong>
+   <small>Added this session</small>
+  </div>
+  <div class="stat">
+   <div class="stat-icon">04</div>
+   <p>PDF documents</p>
+   <strong id="pdfs">0</strong>
+   <small>Portable documents</small>
+  </div>
+ </section>
 
-        <div class="card">
-            <div class="icon">🔒</div>
-            <h3>Information Security</h3>
-            <p>Promote secure access and data protection practices.</p>
-        </div>
+ <section class="workspace" id="documents">
+  <div class="section-title" style="margin-top:0">
+   <h2>Document library</h2>
+   <button class="primary" onclick="document.getElementById('upload').click()">+ Add file</button>
+  </div>
 
-        <div class="card">
-            <div class="icon">⚙️</div>
-            <h3>Process Automation</h3>
-            <p>Improve productivity through automated workflows.</p>
-        </div>
+  <div class="toolbar">
+   <input id="search" placeholder="Search documents..." oninput="render()">
+   <select id="category" onchange="render()">
+    <option value="All">All categories</option>
+    <option>Administration</option>
+    <option>Finance</option>
+    <option>Projects</option>
+    <option>Policies</option>
+    <option>Other</option>
+   </select>
+  </div>
 
-        <div class="card">
-            <div class="icon">📋</div>
-            <h3>Project Management</h3>
-            <p>Plan and organize software development activities.</p>
-        </div>
-    </div>
+  <input type="file" id="upload" multiple hidden onchange="addFiles(event)">
 
-    <div class="notice">
-        <strong>About This Portal</strong>
-        <p>This demonstration website showcases IT service categories
-        and static web deployment using GitHub Pages.</p>
-    </div>
+  <div class="table-wrap">
+   <table>
+    <thead>
+     <tr>
+      <th>DOCUMENT NAME</th>
+      <th>CATEGORY</th>
+      <th>DATE ADDED</th>
+      <th>STATUS</th>
+      <th>ACTION</th>
+     </tr>
+    </thead>
+    <tbody id="rows"></tbody>
+   </table>
+  </div>
+ </section>
+
+ <footer>
+  DocuFlow &copy; 2026 · Digital Document Management Prototype
+  <br>Sample documents and local file metadata only.
+ </footer>
 </main>
 
-<footer>
-    IT Services Portal | 2026
-</footer>
+<script>
+let documents = [
+ {name:"Annual Report.pdf",category:"Administration",date:"2026-11-20"},
+ {name:"Project Budget.xlsx",category:"Finance",date:"2026-11-21"},
+ {name:"Development Plan.docx",category:"Projects",date:"2026-11-22"},
+ {name:"Security Policy.pdf",category:"Policies",date:"2026-11-23"},
+ {name:"Financial Summary.xlsx",category:"Finance",date:"2026-11-24"},
+ {name:"System Requirements.docx",category:"Projects",date:"2026-11-25"},
+ {name:"Quality Guidelines.pdf",category:"Policies",date:"2026-11-26"},
+ {name:"Meeting Minutes.docx",category:"Administration",date:"2026-11-27"}
+];
 
+let uploaded = 0;
+
+function extension(name){
+ return name.includes('.') ? name.split('.').pop().toLowerCase() : 'file';
+}
+
+function render(){
+ const search = document.getElementById('search').value.toLowerCase();
+ const category = document.getElementById('category').value;
+ const rows = document.getElementById('rows');
+ rows.replaceChildren();
+
+ documents.forEach((file,index)=>{
+  if(!file.name.toLowerCase().includes(search)) return;
+  if(category!=="All" && file.category!==category) return;
+
+  const tr = document.createElement('tr');
+  const nameCell = document.createElement('td');
+  const wrapper = document.createElement('div');
+  wrapper.className = 'file';
+
+  const icon = document.createElement('span');
+  icon.className = 'file-icon ' + extension(file.name);
+  icon.textContent = extension(file.name).toUpperCase();
+
+  const name = document.createElement('span');
+  name.textContent = file.name;
+
+  wrapper.append(icon,name);
+  nameCell.append(wrapper);
+  tr.append(nameCell);
+
+  [file.category,file.date].forEach(value=>{
+   const td=document.createElement('td');
+   td.textContent=value;
+   tr.append(td);
+  });
+
+  const status=document.createElement('td');
+  const tag=document.createElement('span');
+  tag.className='tag';
+  tag.textContent=file.local?'Local':'Sample';
+  status.append(tag);
+  tr.append(status);
+
+  const action=document.createElement('td');
+  const button=document.createElement('button');
+  button.className='delete';
+  button.textContent='Remove';
+  button.onclick=()=>{
+   if(confirm('Remove this document entry?')){
+    documents.splice(index,1);
+    render();
+   }
+  };
+  action.append(button);
+  tr.append(action);
+  rows.append(tr);
+ });
+
+ if(!rows.children.length){
+  const tr=document.createElement('tr');
+  const td=document.createElement('td');
+  td.colSpan=5;
+  td.textContent='No matching documents found.';
+  tr.append(td);
+  rows.append(tr);
+ }
+
+ document.getElementById('total').textContent=documents.length;
+ document.getElementById('categories').textContent=
+ new Set(documents.map(f=>f.category)).size;
+ document.getElementById('recent').textContent=uploaded;
+ document.getElementById('pdfs').textContent=
+ documents.filter(f=>extension(f.name)==='pdf').length;
+}
+
+function addFiles(event){
+ const selected=document.getElementById('category').value;
+ for(const file of event.target.files){
+  documents.unshift({
+   name:file.name,
+   category:selected==='All'?'Other':selected,
+   date:new Date().toISOString().slice(0,10),
+   local:true
+  });
+  uploaded++;
+ }
+ event.target.value='';
+ showAll(true);
+}
+
+function filterCategory(category){
+ document.getElementById('search').value='';
+ document.getElementById('category').value=category;
+ render();
+ document.getElementById('documents').scrollIntoView({behavior:'smooth'});
+}
+
+function showAll(scroll){
+ document.getElementById('search').value='';
+ document.getElementById('category').value='All';
+ render();
+ if(scroll) document.getElementById('documents').scrollIntoView({behavior:'smooth'});
+ else window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function toggleTheme(){
+ const dark=document.body.classList.toggle('dark');
+ document.getElementById('theme').textContent=
+ dark?'Light mode':'Dark mode';
+}
+
+document.getElementById('today').textContent=
+ new Date().toLocaleDateString('en-GB',{
+ day:'numeric',month:'long',year:'numeric'
+ });
+
+render();
+</script>
 </body>
 </html>
